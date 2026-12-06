@@ -1,0 +1,212 @@
+/* =========================================
+   VARIABEL WARNA (LIGHT MODE DEFAULT)
+   ========================================= */
+:root,
+[data-bs-theme="light"] {
+  --bg-page: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --border-color: #e2e8f0;
+  --hero-gradient: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f8fafc 100%);
+  --btn-primary-bg: #182848;
+  --btn-primary-hover: #0f1b33;
+  --btn-primary-text: #ffffff;
+  --btn-detail-bg: #f1f5f9;
+  --btn-detail-text: #1e293b;
+  --btn-detail-hover: #e2e8f0;
+}
+
+/* =========================================
+   VARIABEL WARNA (DARK MODE)
+   ========================================= */
+[data-bs-theme="dark"] {
+  --bg-page: #0b1120;
+  --bg-surface: #111827;
+  --bg-subtle: #1e293b;
+  --border-color: #1f2937;
+  --hero-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0b1120 100%);
+  --btn-primary-bg: #38bdf8;
+  --btn-primary-hover: #0ea5e9;
+  --btn-primary-text: #0f172a;
+  --btn-detail-bg: #1e293b;
+  --btn-detail-text: #f8fafc;
+  --btn-detail-hover: #334155;
+}
+
+/* =========================================
+   GLOBAL & KOMPONEN
+   ========================================= */
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-page);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Navbar */
+.custom-navbar {
+  background-color: var(--bg-surface);
+  border-color: var(--border-color) !important;
+}
+
+.brand-badge {
+  width: 28px;
+  height: 28px;
+  background-color: #182848;
+}
+
+.btn-icon {
+  width: 36px;
+  height: 36px;
+  background-color: var(--bg-subtle);
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-color);
+}
+
+.avatar-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: #182848;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Hero Section */
+.hero-section {
+  background: var(--hero-gradient);
+  border-color: var(--border-color) !important;
+}
+
+.hero-badge {
+  background-color: rgba(56, 189, 248, 0.12);
+  color: #0284c7;
+  font-size: 0.7rem;
+  letter-spacing: 0.5px;
+}
+
+[data-bs-theme="dark"] .hero-badge {
+  color: #38bdf8;
+}
+
+/* Search Box */
+.search-box {
+  max-width: 720px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+}
+
+@media (min-width: 768px) {
+  .border-start-md {
+    border-left: 1px solid var(--border-color);
+  }
+}
+
+.btn-navy {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border: none;
+}
+
+.btn-navy:hover {
+  background-color: var(--btn-primary-hover);
+  color: var(--btn-primary-text);
+}
+
+/* Stat Cards */
+.stat-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+}
+
+.stat-icon {
+  width: 44px;
+  height: 44px;
+}
+
+.stat-icon-blue {
+  background-color: rgba(59, 130, 246, 0.12);
+  color: #3b82f6;
+}
+
+.stat-icon-teal {
+  background-color: rgba(20, 184, 166, 0.12);
+  color: #14b8a6;
+}
+
+.btn-outline-custom {
+  border: 1px solid var(--border-color);
+  color: inherit;
+  background-color: var(--bg-subtle);
+  font-size: 0.75rem;
+}
+
+/* Book Cards */
+.book-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.book-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+.book-cover-wrapper {
+  background-color: var(--bg-subtle);
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.book-cover-img {
+  max-height: 185px;
+  object-fit: cover;
+}
+
+.btn-wishlist {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  background-color: var(--bg-surface);
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+}
+
+.btn-detail {
+  background-color: var(--btn-detail-bg);
+  color: var(--btn-detail-text);
+  border: 1px solid var(--border-color);
+}
+
+.btn-detail:hover {
+  background-color: var(--btn-detail-hover);
+  color: var(--btn-detail-text);
+}
+
+/* Pagination & Footer */
+.page-link {
+  background-color: var(--bg-surface);
+  border-color: var(--border-color);
+  color: inherit;
+}
+
+.page-item.active .page-link {
+  background-color: var(--btn-primary-bg);
+  border-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+}
+
+.custom-footer {
+  background-color: var(--bg-surface);
+  border-color: var(--border-color) !important;
+}

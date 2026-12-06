@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wishlist - PERPUSKU</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- 1. NAVBAR ATAS -->
+  <nav class="navbar navbar-expand-lg sticky-top border-bottom custom-navbar py-2">
+    <div class="container">
+      <a class="navbar-brand fw-bold fs-6 d-flex align-items-center gap-2" href="dashboard.html">
+        <span>PERPUSKU</span>
+      </a>
+
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto gap-1 gap-lg-3 small fw-medium">
+          <li class="nav-item">
+            <a class="nav-link" href="dashboard.html">Beranda</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="riwayat.html">Riwayat</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active fw-semibold" href="wishlist.html">Wishlist</a>
+          </li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0">
+          <button class="btn btn-icon rounded-circle" id="themeToggle" title="Ganti Tema">
+            <i class="bi bi-moon-stars" id="themeIcon"></i>
+          </button>
+
+          <div class="dropdown">
+            <a href="#" class="d-flex align-items-center gap-2 text-decoration-none dropdown-toggle user-profile-link" data-bs-toggle="dropdown">
+              <div class="avatar-circle fw-bold small">UA</div>
+              <span class="d-none d-xl-block small fw-semibold">Untuk Anda</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 small">
+              <li><a class="dropdown-item text-danger" href="/login/login.html"><i class="bi bi-box-arrow-right me-2"></i>Keluar</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 2. HEADER HALAMAN -->
+  <section class="hero-section py-4 border-bottom">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div>
+        <span class="badge rounded-pill hero-badge mb-2 px-3 py-2 fw-medium">DAFTAR BACAAN</span>
+        <h1 class="fw-bold h3 mb-1">Wishlist Buku Saya</h1>
+        <p class="text-muted small mb-0">Kelola daftar buku incaranmu dan ajukan peminjaman lebih cepat saat stok tersedia.</p>
+      </div>
+      <a href="dashboard.html" class="btn btn-sm btn-outline-custom rounded-2 px-3 py-2 fw-medium">
+        <i class="bi bi-plus-lg me-1"></i> Tambah Buku Lain
+      </a>
+    </div>
+  </section>
+
+  <!-- 3. KONTEN UTAMA (LAYOUT 2 KOLOM: SIDEBAR KIRI & DAFTAR KANAN) -->
+  <main class="container py-4 flex-grow-1">
+    <div class="row g-4">
+
+      <!-- KOLOM KIRI: RINGKASAN & PENCARIAN (4 KOLOM) -->
+      <div class="col-12 col-lg-4">
+        <div class="card stat-card rounded-3 p-3">
+          <h2 class="h6 fw-bold mb-3">Ringkasan Wishlist</h2>
+
+          <!-- List Ringkasan Bootstrap -->
+          <ul class="list-group list-group-flush small mb-3">
+            <li class="list-group-item bg-transparent px-0 d-flex justify-content-between align-items-center">
+              <span class="text-muted">Total Buku Disimpan</span>
+              <span class="badge bg-primary rounded-pill" id="badgeTotal">1</span>
+            </li>
+            <li class="list-group-item bg-transparent px-0 d-flex justify-content-between align-items-center">
+              <span class="text-muted">Siap Dipinjam</span>
+              <span class="badge bg-success rounded-pill" id="badgeTersedia">0</span>
+            </li>
+            <li class="list-group-item bg-transparent px-0 d-flex justify-content-between align-items-center">
+              <span class="text-muted">Stok Kosong / Dipinjam</span>
+              <span class="badge bg-secondary rounded-pill" id="badgeKosong">1</span>
+            </li>
+          </ul>
+
+          <!-- Pencarian -->
+          <label for="searchWishlist" class="form-label small fw-semibold mb-1">Cari di Wishlist</label>
+          <div class="input-group input-group-sm">
+            <span class="input-group-text bg-transparent"><i class="bi bi-search text-muted"></i></span>
+            <input type="text" id="searchWishlist" class="form-control shadow-none" placeholder="Judul atau penulis...">
+          </div>
+        </div>
+      </div>
+
+      <!-- KOLOM KANAN: DAFTAR KARTU HORIZONTAL (8 KOLOM) -->
+      <div class="col-12 col-lg-8">
+        <div class="d-flex flex-column gap-3" id="wishlistContainer">
+
+          <!-- Item 1: Sesuai dengan buku yang bertanda hati merah di dashboard.html -->
+          <div class="card stat-card rounded-3 p-3 wishlist-item" data-status="kosong" data-title="Teknologi IoT dan Smart Farming, Berbasis Arduino">
+            <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
+              <div class="d-flex align-items-center gap-3">
+                <img src="https://image.gramedia.net/rs:fit:0:0/f:webp/plain/https://cdn.gramedia.com/uploads/product-metas/ie7sabrsae.jpg" alt="Cover Buku" class="rounded-2 object-fit-cover flex-shrink-0" width="64" height="88">
+                <div>
+                  <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                    <span class="text-primary fw-semibold" style="font-size: 0.72rem;">Teknologi & IT</span>
+                    <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle" style="font-size: 0.68rem;">Sedang Dipinjam (Kembali 25 Nov)</span>
+                  </div>
+                  <h3 class="h6 fw-bold mb-1">Teknologi IoT dan Smart Farming, Berbasis Arduino</h3>
+                  <p class="text-muted small mb-0">Prof. Dr. Ir. Widodo Budiharto, S.Si., M.Kom., SMIEEE. dkk.</p>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                <button type="button" class="btn btn-sm btn-secondary px-3 rounded-2 fw-medium" disabled>Dipinjam</button>
+                <button type="button" class="btn btn-sm btn-outline-danger rounded-2 btn-delete-wish" title="Hapus dari Wishlist">
+                  <i class="bi bi-trash3"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Tampilan Kosong -->
+        <div id="emptyWishlist" class="card stat-card rounded-3 text-center py-5 px-3 d-none">
+          <i class="bi bi-bookmark-heart fs-1 text-muted mb-2"></i>
+          <h3 class="h6 fw-bold mb-1">Tidak Ada Buku Ditemukan</h3>
+          <p class="text-muted small mb-3">Daftar wishlist kosong atau tidak ada judul yang sesuai pencarianmu.</p>
+          <div>
+            <a href="dashboard.html" class="btn btn-sm btn-navy px-3 rounded-2">Cari Buku di Beranda</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- 4. FOOTER -->
+  <footer class="custom-footer border-top py-4 mt-auto">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3 small text-muted">
+      <div>
+        <span class="fw-semibold text-body">&copy; 2026 PERPUSKU</span> — Sistem Manajemen Perpustakaan Berbasis Web.
+      </div>
+      <div class="d-flex gap-3">
+        <a href="#" class="text-decoration-none text-muted">Pusat Bantuan</a>
+        <span>•</span>
+        <a href="#" class="text-decoration-none text-muted">Tata Tertib Peminjaman</a>
+        <span>•</span>
+        <a href="#" class="text-decoration-none text-muted">Kontak Pustakawan</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+  <script src="main.js"></script>
+</body>
+</html>

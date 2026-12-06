@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riwayat Peminjaman - PERPUSKU</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- 1. NAVBAR ATAS -->
+  <nav class="navbar navbar-expand-lg sticky-top border-bottom custom-navbar py-2">
+    <div class="container">
+      <a class="navbar-brand fw-bold fs-6 d-flex align-items-center gap-2" href="dashboard.html">
+        <span>PERPUSKU</span>
+      </a>
+
+      <!-- Hamburger Mobile -->
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Menu Tengah -->
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto gap-1 gap-lg-3 small fw-medium">
+          <li class="nav-item">
+            <a class="nav-link" href="dashboard.html">Beranda</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active fw-semibold" href="riwayat.html">Riwayat</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="wishlist.html">Wishlist</a>
+          </li>
+        </ul>
+
+        <!-- Aksi Kanan: Toggle Tema, Profil -->
+        <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0">
+          <button class="btn btn-icon rounded-circle" id="themeToggle" title="Ganti Tema">
+            <i class="bi bi-moon-stars" id="themeIcon"></i>
+          </button>
+
+          <div class="dropdown">
+            <a href="#" class="d-flex align-items-center gap-2 text-decoration-none dropdown-toggle user-profile-link" data-bs-toggle="dropdown">
+              <div class="avatar-circle fw-bold small">UA</div>
+              <div class="d-none d-xl-block text-start lh-1">
+                <div class="small fw-semibold">Untuk Anda</div>
+              </div>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 small">
+              <li><a class="dropdown-item text-danger" href="/login/login.html"><i class="bi bi-box-arrow-right me-2"></i>Keluar</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 2. HEADER HALAMAN (HERO RINGKAS) -->
+  <section class="hero-section py-4 border-bottom">
+    <div class="container">
+      <h1 class="fw-bold h3 mb-1">Riwayat Peminjaman Buku</h1>
+      <p class="text-muted small mb-0">
+        Pantau status buku yang sedang dipinjam, tenggat pengembalian, serta arsip bacaanmu.
+      </p>
+    </div>
+  </section>
+
+  <!-- KONTEN UTAMA -->
+  <main class="container py-4 flex-grow-1">
+
+    <!-- 3. RINGKASAN STATISTIK RIWAYAT (3 KOLOM) -->
+    <div class="row g-3 mb-4">
+      <div class="col-12 col-md-4">
+        <div class="card stat-card rounded-3 p-3 h-100">
+          <div class="d-flex align-items-center gap-3">
+            <div class="stat-icon stat-icon-blue rounded-3 d-flex align-items-center justify-content-center">
+              <i class="bi bi-book-half fs-5"></i>
+            </div>
+            <div>
+              <h2 class="h5 fw-bold mb-0">1 Buku</h2>
+              <span class="text-muted small">Sedang Dipinjam</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <div class="card stat-card rounded-3 p-3 h-100">
+          <div class="d-flex align-items-center gap-3">
+            <div class="stat-icon stat-icon-teal rounded-3 d-flex align-items-center justify-content-center">
+              <i class="bi bi-check2-circle fs-5"></i>
+            </div>
+            <div>
+              <h2 class="h5 fw-bold mb-0">2 Buku</h2>
+              <span class="text-muted small">Sudah Dikembalikan</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <div class="card stat-card rounded-3 p-3 h-100">
+          <div class="d-flex align-items-center gap-3">
+            <div class="stat-icon bg-danger-subtle text-danger rounded-3 d-flex align-items-center justify-content-center">
+              <i class="bi bi-exclamation-circle fs-5"></i>
+            </div>
+            <div>
+              <h2 class="h5 fw-bold mb-0">0 Buku</h2>
+              <span class="text-muted small">Jatuh Tempo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. FILTER TABS & PENCARIAN -->
+    <div class="card stat-card rounded-3 p-3 mb-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3 pb-3 border-bottom">
+        <!-- Tab Filter Status -->
+        <div class="d-flex flex-wrap gap-2" id="filterTabs">
+          <button type="button" class="btn btn-sm btn-navy rounded-2 px-3 fw-medium" data-filter="semua">Semua (3)</button>
+          <button type="button" class="btn btn-sm btn-outline-custom rounded-2 px-3 fw-medium" data-filter="dipinjam">Sedang Dipinjam (1)</button>
+          <button type="button" class="btn btn-sm btn-outline-custom rounded-2 px-3 fw-medium" data-filter="dikembalikan">Dikembalikan (2)</button>
+          <button type="button" class="btn btn-sm btn-outline-custom rounded-2 px-3 fw-medium" data-filter="terlambat">Terlambat (0)</button>
+        </div>
+
+        <!-- Input Cari Riwayat -->
+        <div class="input-group input-group-sm" style="max-width: 280px;">
+          <span class="input-group-text bg-transparent"><i class="bi bi-search text-muted"></i></span>
+          <input type="text" id="searchRiwayat" class="form-control shadow-none" placeholder="Cari judul atau penulis...">
+        </div>
+      </div>
+
+      <!-- 5. TABEL RIWAYAT PEMINJAMAN -->
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0 small">
+          <thead>
+            <tr class="text-muted">
+              <th>Buku</th>
+              <th>Tgl Pinjam</th>
+              <th>Batas</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="riwayatTableBody">
+            <!-- Baris 1: Sedang Dipinjam (Sesuai dengan Dashboard) -->
+            <tr data-status="dipinjam">
+              <td>
+                <div class="d-flex align-items-center gap-3">
+                  <img src="https://image.gramedia.net/rs:fit:0:0/f:webp/plain/https://cdn.gramedia.com/uploads/product-metas/ie7sabrsae.jpg" alt="Cover Buku" class="rounded-2 object-fit-cover flex-shrink-0" width="42" height="56">
+                  <div>
+                    <span class="fw-bold d-block">Teknologi IoT dan Smart Farming, Berbasis Arduino</span>
+                    <span class="text-muted" style="font-size: 0.75rem;">Prof. Dr. Ir. Widodo Budiharto, S.Si., M.Kom., SMIEEE. dkk.</span>
+                  </div>
+                </div>
+              </td>
+              <td>18 Nov 2026</td>
+              <td>25 Nov 2026</td>
+              <td><span class="badge bg-warning text-dark">Sedang Dipinjam</span></td>
+            </tr>
+
+            <!-- Baris 2: Dikembalikan -->
+            <tr data-status="dikembalikan">
+              <td>
+                <div class="d-flex align-items-center gap-3">
+                  <img src="https://image.gramedia.net/rs:fit:0:0/f:webp/plain/https://cdn.gramedia.com/uploads/items/9786020633176_.Atomic_Habit.jpg" alt="Cover Buku" class="rounded-2 object-fit-cover flex-shrink-0" width="42" height="56">
+                  <div>
+                    <span class="fw-bold d-block">Atomic Habits</span>
+                    <span class="text-muted" style="font-size: 0.75rem;">James Clear</span>
+                  </div>
+                </div>
+              </td>
+              <td>05 Nov 2026</td>
+              <td>12 Nov 2026</td>
+              <td><span class="badge bg-success">Dikembalikan</span></td>
+            </tr>
+
+            <!-- Baris 3: Dikembalikan -->
+            <tr data-status="dikembalikan">
+              <td>
+                <div class="d-flex align-items-center gap-3">
+                  <img src="https://image.gramedia.net/rs:fit:0:0/f:webp/plain/https://cdn.gramedia.com/uploads/product-metas/kpz85o3i2i.jpg" alt="Cover Buku" class="rounded-2 object-fit-cover flex-shrink-0" width="42" height="56">
+                  <div>
+                    <span class="fw-bold d-block">Prinsipil Ekonomi</span>
+                    <span class="text-muted" style="font-size: 0.75rem;">Ferry Irwandi</span>
+                  </div>
+                </div>
+              </td>
+              <td>20 Okt 2026</td>
+              <td>27 Okt 2026</td>
+              <td><span class="badge bg-success">Dikembalikan</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pesan jika pencarian/filter kosong -->
+      <div id="emptyMessage" class="text-center py-4 text-muted small d-none">
+        <i class="bi bi-inbox fs-3 d-block mb-1"></i>
+        Tidak ada riwayat peminjaman yang cocok dengan filter atau pencarianmu.
+      </div>
+    </div>
+
+    <!-- 6. PAGINATION BAWAH -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pt-2 pb-3">
+      <span class="text-muted small">Halaman 1 dari 1</span>
+      <nav aria-label="Navigasi halaman">
+        <ul class="pagination pagination-sm mb-0 gap-1">
+          <li class="page-item disabled">
+            <span class="page-link rounded-2">&laquo; Sebelumnya</span>
+          </li>
+          <li class="page-item active" aria-current="page">
+            <span class="page-link rounded-2">1</span>
+          </li>
+          <li class="page-item disabled">
+            <span class="page-link rounded-2">Selanjutnya &raquo;</span>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+  </main>
+
+  <!-- 7. FOOTER -->
+  <footer class="custom-footer border-top py-4 mt-auto">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3 small text-muted">
+      <div>
+        <span class="fw-semibold text-body">&copy; 2026 PERPUSKU</span> — Sistem Manajemen Perpustakaan Berbasis Web.
+      </div>
+      <div class="d-flex gap-3">
+        <a href="#" class="text-decoration-none text-muted">Pusat Bantuan</a>
+        <span>•</span>
+        <a href="#" class="text-decoration-none text-muted">Tata Tertib Peminjaman</a>
+        <span>•</span>
+        <a href="#" class="text-decoration-none text-muted">Kontak Pustakawan</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+  <script src="main.js"></script>
+</body>
+</html>
