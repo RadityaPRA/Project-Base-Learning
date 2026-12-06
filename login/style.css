@@ -1,0 +1,79 @@
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f3f5f9;
+}
+
+/* Pembatas lebar maksimum card utama */
+.login-card {
+  width: 100%;
+  max-width: 980px;
+  background-color: #ffffff;
+}
+
+/* Kotak kecil logo buku di kiri atas */
+.brand-icon {
+  width: 32px;
+  height: 32px;
+  background-color: #182848;
+  font-size: 0.95rem;
+}
+
+/* Styling kotak input abu-abu lembut */
+.custom-input-group {
+  background-color: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Efek saat input di dalamnya sedang diklik/diketik */
+.custom-input-group:focus-within {
+  border-color: #182848;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(24, 40, 72, 0.1);
+}
+
+.custom-input-group .input-group-text,
+.custom-input-group .form-control {
+  font-size: 0.875rem;
+  color: #334155;
+}
+
+.custom-input-group .input-group-text i {
+  color: #94a3b8;
+}
+
+.custom-input-group .form-control::placeholder {
+  color: #94a3b8;
+}
+
+/* Tombol Utama Navy */
+.btn-navy {
+  background-color: #182848;
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 500;
+  height: 44px;
+  border: none;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-navy:hover {
+  background-color: #101b33;
+  color: #ffffff;
+}
+
+.btn-navy:active {
+  transform: scale(0.99);
+}
+
+/* Background Gradasi Panel Kanan */
+.bg-gradient-custom {
+  background: linear-gradient(215deg, #074e67 0%, #172749 48%, #3c1e63 100%);
+  min-height: 520px;
+}
+
+/* Bingkai gambar ilustrasi */
+.illustration-wrapper {
+  max-width: 260px;
+  background-color: #131c31;
+}
